@@ -1,6 +1,6 @@
 # Event Registration System (Backend) — CodeAlpha Task 2
 
-Express.js + MongoDB backend jo events manage karta hai aur users ko register/cancel karne deta hai.
+An Express.js + MongoDB backend that manages events and lets users register for or cancel their registrations.
 
 ## Project Structure
 ```
@@ -20,80 +20,80 @@ event-registration-system/
 └── package.json
 ```
 
-## Step 1 — Node.js install karo
-Agar Node.js pehle se nahi hai to yahan se install karo: https://nodejs.org (LTS version).
-Check karne ke liye terminal me:
+## Step 1 — Install Node.js
+If Node.js isn't installed yet, get it from: https://nodejs.org (LTS version).
+Check the installation in your terminal:
 ```
 node -v
 npm -v
 ```
 
-## Step 2 — MongoDB setup (2 options, koi bhi ek chuno)
+## Step 2 — MongoDB setup (pick one option)
 
-**Option A — MongoDB Atlas (Recommended, install nahi karna, cloud pe free)**
-1. https://www.mongodb.com/cloud/atlas/register pe free account banao
-2. Free "Cluster" create karo
-3. "Connect" -> "Drivers" se connection string copy karo, kuch aisi hogi:
+**Option A — MongoDB Atlas (Recommended, no installation, free cloud database)**
+1. Create a free account at https://www.mongodb.com/cloud/atlas/register
+2. Create a free "Cluster"
+3. Go to "Connect" -> "Drivers" and copy the connection string, it will look like:
    `mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/event_registration_db`
-4. Yeh string `.env` file me `MONGO_URI` me daal do
+4. Paste this string into the `.env` file as `MONGO_URI`
 
-**Option B — Local MongoDB install**
-1. https://www.mongodb.com/try/download/community se install karo apne OS ke hisaab se
-2. Install ke baad MongoDB service start karo
-3. `.env` me yeh rehne do: `MONGO_URI=mongodb://127.0.0.1:27017/event_registration_db`
+**Option B — Local MongoDB installation**
+1. Install from https://www.mongodb.com/try/download/community based on your OS
+2. After installing, start the MongoDB service
+3. Keep this in `.env`: `MONGO_URI=mongodb://127.0.0.1:27017/event_registration_db`
 
 ## Step 3 — Project setup
-1. Is folder ko terminal me open karo:
+1. Open this folder in your terminal:
 ```
 cd event-registration-system
 ```
-2. Dependencies install karo:
+2. Install dependencies:
 ```
 npm install
 ```
-3. `.env.example` ko copy karke `.env` naam se file banao:
+3. Copy `.env.example` to a new file named `.env`:
 ```
 cp .env.example .env
 ```
-   (Windows me: `copy .env.example .env`)
-4. `.env` file open karo aur `MONGO_URI` apni value se replace karo (Step 2 se), `JWT_SECRET` me koi bhi random string daal do.
+   (On Windows: `copy .env.example .env`)
+4. Open the `.env` file and replace `MONGO_URI` with your own value (from Step 2), and put any random string in `JWT_SECRET`.
 
-## Step 4 — Server run karo
+## Step 4 — Run the server
 ```
 npm run dev
 ```
-(nodemon chahiye is command ke liye — pehle se `devDependencies` me hai, `npm install` se aa jayega)
+(this command requires nodemon — it's already in `devDependencies`, so `npm install` sets it up)
 
-Ya simple:
+Or simply:
 ```
 npm start
 ```
 
-Terminal me yeh dikhna chahiye:
+You should see this in the terminal:
 ```
 MongoDB connected successfully
 Server chal raha hai port 5000 par
 ```
 
-## Step 5 — API test karo (Postman ya Thunder Client use karo)
+## Step 5 — Test the API (use Postman or Thunder Client)
 
 ### Auth
 - `POST /api/auth/register` — body: `{ "name", "email", "password", "role": "organizer" }`
-- `POST /api/auth/login` — body: `{ "email", "password" }` → response me `token` milega, aage use hoga
+- `POST /api/auth/login` — body: `{ "email", "password" }` → returns a `token` for use in later requests
 
 ### Events
-- `GET /api/events` — saari events ki list
-- `GET /api/events/:id` — ek event ki details
-- `POST /api/events` — naya event (Header: `Authorization: Bearer <token>`, sirf organizer)
-- `PUT /api/events/:id` — event update (organizer)
-- `DELETE /api/events/:id` — event delete (organizer)
+- `GET /api/events` — list of all events
+- `GET /api/events/:id` — details of one event
+- `POST /api/events` — create a new event (Header: `Authorization: Bearer <token>`, organizer only)
+- `PUT /api/events/:id` — update an event (organizer only)
+- `DELETE /api/events/:id` — delete an event (organizer only)
 
 ### Registrations
 - `POST /api/registrations` — body: `{ "eventId", "name", "email" }`
-- `GET /api/registrations/event/:eventId` — ek event ki registrations
-- `GET /api/registrations/user/:email` — ek user ki registrations
-- `PUT /api/registrations/:id/cancel` — registration cancel karo
+- `GET /api/registrations/event/:eventId` — all registrations for one event
+- `GET /api/registrations/user/:email` — all registrations for one user
+- `PUT /api/registrations/:id/cancel` — cancel a registration
 
 ## Notes
-- Admin panel ka UI is repo me nahi hai (task me "Optional" tha) — abhi ke liye organizer role + JWT auth se hi access control kiya hai, jo requirement ka core cover karta hai.
-- Agar Postman use karna nahi aata, mujhe bolna, main tumhe wo bhi step by step sikha dunga.
+- There's no admin panel UI in this repo (the task marked it as "Optional") — organizer role + JWT auth is used to handle access control instead, which covers the core of the requirement.
+- If you're not familiar with Postman, just ask — happy to walk you through that too.
